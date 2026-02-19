@@ -14,7 +14,7 @@ export default function BaccaratGame() {
   const [isDealing, setIsDealing] = useState(false);
   const [resultMsg, setResultMsg] = useState("");
 
-  // 0 يعني الورقة مقلوبة
+  // 0 means card is face down
   const [cards, setCards] = useState({ p1: 0, p2: 0, b1: 0, b2: 0 });
   const [scores, setScores] = useState({ player: 0, banker: 0 });
 
@@ -41,11 +41,17 @@ export default function BaccaratGame() {
     if (val === 0) return "🂠";
     const suits = ["♠", "♥", "♣", "♦"];
     const suit = suits[Math.floor(Math.random() * suits.length)];
-    const color =
-      suit === "♥" || suit === "♦" ? "text-red-600" : "text-slate-900";
+    const color = suit === "♥" || suit === "♦" ? "text-red-600" : "text-black";
+
+    let face = val.toString();
+    if (val === 1) face = "A";
+    if (val === 11) face = "J";
+    if (val === 12) face = "Q";
+    if (val === 13) face = "K";
+
     return (
       <span className={color}>
-        {val}
+        {face}
         {suit}
       </span>
     );
@@ -74,7 +80,7 @@ export default function BaccaratGame() {
       return;
     }
 
-    // أنيميشن توزيع الورق بالترتيب
+    // Animation sequence
     setTimeout(() => setCards((prev) => ({ ...prev, p1: data.p1 })), 400);
     setTimeout(() => setCards((prev) => ({ ...prev, b1: data.b1 })), 800);
     setTimeout(() => setCards((prev) => ({ ...prev, p2: data.p2 })), 1200);
@@ -137,7 +143,7 @@ export default function BaccaratGame() {
             Closest to 9 wins the pot
           </p>
 
-          {/* طاولة الباكارات */}
+          {/* Baccarat Table */}
           <div className="bg-[#0b1120] p-6 md:p-10 rounded-3xl border-4 border-[#1e293b] relative mb-10 shadow-[0_0_50px_rgba(0,0,0,0.8)_inset]">
             <div className="flex flex-col md:flex-row justify-between items-center gap-10">
               {/* Player Side */}
@@ -199,7 +205,7 @@ export default function BaccaratGame() {
             {resultMsg}
           </div>
 
-          {/* أزرار الرهان الملونة */}
+          {/* Betting Buttons */}
           <div className="flex flex-col md:flex-row justify-center gap-4 mb-8">
             <button
               onClick={() => setChosenSide("player")}
@@ -224,7 +230,7 @@ export default function BaccaratGame() {
             </button>
           </div>
 
-          {/* لوحة التحكم */}
+          {/* Controls */}
           <div className="bg-[#1a1a3a] p-6 rounded-3xl border border-white/5 flex flex-col sm:flex-row gap-4">
             <div className="w-full relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
